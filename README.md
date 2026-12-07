@@ -1,4 +1,4 @@
-Spacialix - Moteur de Jeu 2D (LibGDX & Tiled) 
+Spacialix, Moteur de Jeu 2D (LibGDX & Tiled) 
 
 
 Projet de Programmation Orientée Objet (L3 Informatique, Université Côte d'Azur) consistant à développer un moteur de jeu 2D extensible autour d'une variante horizontale du Tetris: les pièces apparaissent à gauche pièces apparaissent à gauche et tombent vers la droite, et l'objectif est de compléter des colonnes verticales.  
