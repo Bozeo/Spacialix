@@ -1,12 +1,12 @@
 package com.spacialix.factory;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.badlogic.gdx.Gdx;
 import com.spacialix.model.ZoneInterface;
 
 /**
@@ -15,34 +15,40 @@ import com.spacialix.model.ZoneInterface;
  */
 public class TiledMapFactory extends AbstractMapFactory {
 
-    private int tailleTuile = 32;
-
+	private int tailleTuile = 32;
+    /**
+     * Construit une fabrique associee a un fichier TMX.
+     *
+     * @param cheminFichier chemin relatif ou absolu vers le fichier .tmx
+     */
     public TiledMapFactory(String cheminFichier) {
         super(cheminFichier);
     }
 
+    /**
+     * Lit le fichier TMX et retourne la matrice d'entiers correspondant au calque CSV.
+     *
+     * @return tableau bidimensionnel representant les identifiants des tuiles
+     * @throws TiledMapException si le fichier est introuvable, illisible ou mal forme
+     */
+    
     public int getTailleTuile() {
-        return this.tailleTuile;
+    	return this.tailleTuile;
     }
-
+    
     @Override
     public int[][] build() throws TiledMapException {
-        File fichier = new File(this.cheminFichier);
-        if (!fichier.exists() || !fichier.isFile()) {
-            throw new TiledMapException("Fichier TMX introuvable : " + this.cheminFichier);
-        }
+    	if (Gdx.files == null || !Gdx.files.internal(this.cheminFichier).exists()) {
+    	    throw new TiledMapException("Fichier TMX introuvable : " + this.cheminFichier);
+    	}
 
         List<int[]> lignesMatrice = new ArrayList<int[]>();
         boolean lectureCsvActive = false;
 
-        try (BufferedReader lecteur = new BufferedReader(new FileReader(fichier))) {
+        try (BufferedReader lecteur = new BufferedReader(Gdx.files.internal(this.cheminFichier).reader("UTF-8"))) {
             String ligne;
             while ((ligne = lecteur.readLine()) != null) {
                 String propre = ligne.trim();
-
-                if (propre.startsWith("<map ") && propre.contains("tilewidth=\"")) {
-                    this.tailleTuile = extraireEntier(propre, "tilewidth=\"");
-                }
 
                 if (propre.startsWith("<data") && propre.contains("encoding=\"csv\"")) {
                     lectureCsvActive = true;
@@ -65,25 +71,31 @@ public class TiledMapFactory extends AbstractMapFactory {
         return convertirEnTableau(lignesMatrice);
     }
 
-    @Override
+    /**
+     * Extrait une zone rectangulaire nommee (plateau, suivante, score) depuis le fichier TMX
+     * et convertit ses coordonnees dans le repere LibGDX (origine en bas a gauche).
+     *
+     * @param nomZone nom de l'objet dans Tiled
+     * @return la ZoneInterface correspondante
+     * @throws TiledMapException si le fichier est illisible ou la zone absente
+     */
+    
     public ZoneInterface lireZone(String nomZone) throws TiledMapException {
-        File fichier = new File(this.cheminFichier);
-        if (!fichier.exists() || !fichier.isFile()) {
-            throw new TiledMapException("Fichier TMX introuvable : " + this.cheminFichier);
-        }
+    	if (Gdx.files == null || !Gdx.files.internal(this.cheminFichier).exists()) {
+    	    throw new TiledMapException("Fichier TMX introuvable : " + this.cheminFichier);
+    	}
 
         int hauteurCartePx = 640;
 
-        try (BufferedReader lecteur = new BufferedReader(new FileReader(fichier))) {
+        try (BufferedReader lecteur = new BufferedReader(Gdx.files.internal(this.cheminFichier).reader("UTF-8"))) {
             String ligne;
             while ((ligne = lecteur.readLine()) != null) {
                 String propre = ligne.trim();
 
                 if (propre.startsWith("<map ")) {
                     int hTuiles = extraireEntier(propre, "height=\"");
-                    int tTuile = extraireEntier(propre, "tileheight=\"");
-                    this.tailleTuile = tTuile;
-                    hauteurCartePx = hTuiles * tTuile;
+                    int tailleTuile = extraireEntier(propre, "tileheight=\"");
+                    hauteurCartePx = hTuiles * tailleTuile;
                 } else if (propre.startsWith("<object ") && propre.contains("name=\"" + nomZone + "\"")) {
                     float x = extraireFlottant(propre, "x=\"");
                     float yTiled = extraireFlottant(propre, "y=\"");
@@ -102,6 +114,12 @@ public class TiledMapFactory extends AbstractMapFactory {
         throw new TiledMapException("Zone introuvable dans le fichier TMX : " + nomZone);
     }
 
+    /**
+     * Transforme une ligne de valeurs separees par des virgules en tableau d'entiers.
+     *
+     * @param ligneCsv ligne brute extraite de la balise data
+     * @return tableau d'entiers de la ligne
+     */
     private int[] convertirLigneCsv(String ligneCsv) {
         String sansVirguleFinale = ligneCsv.endsWith(",")
                 ? ligneCsv.substring(0, ligneCsv.length() - 1)
@@ -115,6 +133,12 @@ public class TiledMapFactory extends AbstractMapFactory {
         return valeurs;
     }
 
+    /**
+     * Convertit la liste dynamique de lignes en tableau 2D fixe.
+     *
+     * @param lignes liste des lignes lues
+     * @return matrice d'entiers
+     */
     private int[][] convertirEnTableau(List<int[]> lignes) {
         int nbLignes = lignes.size();
         int nbColonnes = lignes.get(0).length;
@@ -126,12 +150,26 @@ public class TiledMapFactory extends AbstractMapFactory {
         return matrice;
     }
 
+    /**
+     * Extrait la valeur entiere associee a un attribut XML sur une ligne.
+     *
+     * @param ligne ligne XML
+     * @param cle   prefixe de l'attribut (ex: height=")
+     * @return valeur entiere parsee
+     */
     private int extraireEntier(String ligne, String cle) {
         int debut = ligne.indexOf(cle) + cle.length();
         int fin = ligne.indexOf("\"", debut);
         return Integer.parseInt(ligne.substring(debut, fin));
     }
 
+    /**
+     * Extrait la valeur flottante associee a un attribut XML sur une ligne.
+     *
+     * @param ligne ligne XML
+     * @param cle   prefixe de l'attribut (ex: x=")
+     * @return valeur flottante parsee
+     */
     private float extraireFlottant(String ligne, String cle) {
         int debut = ligne.indexOf(cle) + cle.length();
         int fin = ligne.indexOf("\"", debut);
