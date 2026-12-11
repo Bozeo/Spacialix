@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="5" height="5" tilewidth="32" tileheight="32" infinite="0" nextlayerid="29" nextobjectid="1">
+ <tileset firstgid="1" source="blocs.tsx"/>
+ <layer id="1" name="Jaune_Radioactif_Colomba" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,2,2,0,
+0,2,2,2,0,
+0,2,2,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="19" name="Jaune_Point_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,0,0,
+0,0,2,0,0,
+0,0,0,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="20" name="Gris_Point_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,0,0,
+0,0,1,0,0,
+0,0,0,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="21" name="Gris_Base_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,1,0,
+0,1,1,1,0,
+0,0,0,1,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="4" name="Jaune_Soleil_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,2,0,2,0,
+0,0,2,2,0,
+0,2,0,2,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="5" name="Gris_Fusée_Colomba" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,1,0,0,
+0,0,1,0,0,
+0,0,1,0,0,
+0,0,1,0,0,
+0,0,1,0,0
+</data>
+ </layer>
+ <layer id="6" name="Jaune_EtoileFilante_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,2,0,
+0,0,2,2,0,
+0,2,2,2,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="7" name="Gris_VaisseauSpatial_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,1,0,
+0,0,0,0,1,
+0,0,0,1,1,
+0,0,0,0,1,
+0,0,0,1,0
+</data>
+ </layer>
+ <layer id="8" name="Gris_Barre_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,1,0,0,
+0,0,1,0,0,
+0,0,1,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="9" name="Gris_Lune_Colomba" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,1,0,
+0,0,1,0,0,
+0,0,1,1,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="22" name="Gris_Cratère_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,1,0,
+0,0,1,0,0,
+0,0,0,1,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="10" name="Bleu_Point_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,0,0,
+0,0,3,0,0,
+0,0,0,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="11" name="Bleu_Triangle_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,0,0,
+0,0,3,0,0,
+0,3,3,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="12" name="Bleu_1_Colomba" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,3,0,0,
+0,3,3,0,0,
+3,0,3,0,0,
+0,0,3,0,0
+</data>
+ </layer>
+ <layer id="2" name="Jaune_L2_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,2,0,0,
+0,0,2,0,0,
+0,0,2,0,0,
+0,0,2,2,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="15" name="Jaune_L_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,2,0,0,
+0,0,2,0,0,
+0,0,2,0,0,
+0,2,2,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="16" name="Bleu_Fat_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,0,0,0,
+0,3,3,3,0,
+0,3,3,3,0,
+0,0,3,0,0
+</data>
+ </layer>
+ <layer id="17" name="Gris_H_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,1,1,1,0,
+0,0,1,1,0,
+0,1,1,1,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="23" name="Jaune_Barre_Colomba" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,2,0,0,
+0,0,2,0,0,
+0,0,0,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="24" name="Gris_Barre_Colomba" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,1,0,0,
+0,0,1,0,0,
+0,0,0,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="25" name="Bleu_Barre_Colomba" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,3,0,0,
+0,0,3,0,0,
+0,0,0,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="26" name="Jaune_Carré_Manuel" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,2,2,0,
+0,0,2,2,0,
+0,0,0,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="18" name="Bleu_Puits_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,3,3,3,0,
+0,0,0,3,0,
+0,3,3,3,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="13" name="Bleu_Soleil2_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,0,2,0,0,
+0,2,2,2,0,
+0,0,2,0,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="14" name="Jaune_Chapeau_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,2,0,
+0,0,2,2,0,
+0,0,2,2,0,
+0,0,0,2,0,
+0,0,0,0,0
+</data>
+ </layer>
+ <layer id="3" name="Jaune_Diagonale_Marius" width="5" height="5" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,
+0,2,0,0,0,
+0,0,2,0,0,
+0,0,0,2,0,
+0,0,0,0,0
+</data>
+ </layer>
+</map>
