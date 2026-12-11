@@ -1,0 +1,50 @@
+package com.spacialix.controller;
+
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.InputProcessor;
+import com.spacialix.factory.PieceFactory;
+import com.spacialix.model.SpaceBoard;
+
+public class ControllerKeyBoard {
+
+    private final SpaceBoard board;
+    private final PieceFactory pieceFactory;
+
+    public ControllerKeyBoard(SpaceBoard board, PieceFactory pieceFactory) {
+        this.board = board;
+        this.pieceFactory = pieceFactory;
+    }
+    
+    // Associate each key to an action
+    public InputProcessor createKeyListener() {
+        return new InputAdapter() {
+        	
+            @Override
+            public boolean keyDown(int keycode) {
+                if (keycode == Input.Keys.UP) {
+                    board.movePieceVertically(1);
+                    return true;
+                }
+                if (keycode == Input.Keys.DOWN) {
+                    board.movePieceVertically(-1);
+                    return true;
+                }
+                if (keycode == Input.Keys.RIGHT) {
+                    board.accelerateRightFall();
+                    return true;
+                }
+                if (keycode == Input.Keys.SPACE) {
+                    board.rotateCurrentPiece();
+                    return true;
+                }
+                if (keycode == Input.Keys.R) {
+                    board.restartGame();
+                    board.initPieces(pieceFactory);
+                    return true;
+                }
+                return false;
+            }
+        };
+    }
+}
