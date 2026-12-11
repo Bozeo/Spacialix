@@ -2,8 +2,8 @@ package com.spacialix.factory;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
-import com.spacialix.model.PlateauSpatial;
 import com.spacialix.model.Piece;
+import com.spacialix.model.SpaceBoard;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -11,119 +11,124 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Charge toutes les pièces définies dans piece.txt et en tire une au hasard.
- */
 public class PieceFactory {
 
-    private final List<int[][]> formesChargees;
+    private final List<int[][]> loadedShapes;
     private final Random random;
 
     public PieceFactory() {
         this("pieces.tmx");
     }
 
-    public PieceFactory(String cheminFichier) {
-        this.formesChargees = new ArrayList<int[][]>();
+    public PieceFactory(String filePath) {
+        this.loadedShapes = new ArrayList<int[][]>();
         this.random = new Random();
-        chargerPieces(cheminFichier);
+        loadPieces(filePath);
     }
 
-    private void chargerPieces(String cheminFichier) {
+    private void loadPieces(String filePath) {
         if (Gdx.files == null) {
-            throw new IllegalStateException("LibGDX non initialisé : impossible de lire " + cheminFichier);
+            throw new IllegalStateException("LibGDX non initialisé : impossible de lire " + filePath);
         }
-        FileHandle handle = Gdx.files.internal(cheminFichier);
+        FileHandle handle = Gdx.files.internal(filePath);
         if (!handle.exists()) {
-            throw new IllegalStateException("Fichier introuvable dans assets : " + cheminFichier);
+            throw new IllegalStateException("Fichier introuvable dans assets : " + filePath);
         }
 
-        List<int[]> blocCourant = new ArrayList<int[]>();
-        boolean dansDataCsv = false;
+        List<int[]> currentBlock = new ArrayList<int[]>();
+        boolean inCsvData = false;
 
-        try (BufferedReader lecteur = new BufferedReader(handle.reader("UTF-8"))) {
-            String ligne;
-            while ((ligne = lecteur.readLine()) != null) {
-                String propre = ligne.trim();
+        try (BufferedReader reader = new BufferedReader(handle.reader("UTF-8"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String cleanLine = line.trim();
 
-                if (propre.startsWith("<layer ")) {
-                    ajouterSiValide(blocCourant);
-                    blocCourant.clear();
-                } else if (propre.startsWith("<data")) {
-                    dansDataCsv = true;
-                } else if (propre.startsWith("</data>")) {
-                    dansDataCsv = false;
-                } else if (propre.startsWith("</layer>") || propre.equals("---") || propre.isEmpty()) {
-                    if (!dansDataCsv || propre.startsWith("</layer>")) {
-                        ajouterSiValide(blocCourant);
-                        blocCourant.clear();
+                if (cleanLine.startsWith("<layer ")) {
+                    addIfValid(currentBlock);
+                    currentBlock.clear();
+                } else if (cleanLine.startsWith("<data")) {
+                    inCsvData = true;
+                } else if (cleanLine.startsWith("</data>")) {
+                    inCsvData = false;
+                } else if (cleanLine.startsWith("</layer>") || cleanLine.equals("---") || cleanLine.isEmpty()) {
+                    if (!inCsvData || cleanLine.startsWith("</layer>")) {
+                        addIfValid(currentBlock);
+                        currentBlock.clear();
                     }
-                } else if (propre.contains(",") || propre.matches("[0-9\\s]+")) {
-                    blocCourant.add(parserLigne(propre));
+                } else if (cleanLine.contains(",") || cleanLine.matches("[0-9\\s]+")) {
+                    currentBlock.add(parseLine(cleanLine));
                 }
             }
-            ajouterSiValide(blocCourant);
+            addIfValid(currentBlock);
         } catch (IOException | NumberFormatException e) {
-            throw new IllegalStateException("Erreur de lecture de " + cheminFichier + " : " + e.getMessage(), e);
+            throw new IllegalStateException("Erreur de lecture de " + filePath + " : " + e.getMessage(), e);
         }
 
-        if (this.formesChargees.isEmpty()) {
-            throw new IllegalStateException("Aucune pièce trouvée dans " + cheminFichier);
+        if (this.loadedShapes.isEmpty()) {
+            throw new IllegalStateException("Aucune pièce trouvée dans " + filePath);
+        }
+    }
+
+    public Piece pickRandomPiece(SpaceBoard board) {
+        if (board == null) {
+            throw new IllegalArgumentException("Le plateau ne peut pas être nul.");
+        }
+        if (this.loadedShapes.isEmpty()) {
+            throw new IllegalStateException("Aucun calque de pièce disponible.");
+        }
+
+        int layerIndex = this.random.nextInt(this.loadedShapes.size());
+        int[][] layerShape = this.loadedShapes.get(layerIndex);
+
+        int startCol = 0;
+        int startRow = Math.max(0, (board.getRowCount() - layerShape.length) / 2);
+
+        return new Piece(layerShape, startCol, startRow);
+    }
+
+    public int getPieceCount() {
+        return this.loadedShapes.size();
+    }
+
+    private void addIfValid(List<int[]> rows) {
+        int[][] trimmed = trimEmptyBorders(rows);
+        if (trimmed != null) {
+            this.loadedShapes.add(trimmed);
         }
     }
 
     /**
-     * Choisit une pièce au hasard parmi les calques déjà définis dans le fichier de pièces
-     * et la place au bord gauche de la grille.
+     * Converts a CSV or space-separated line of tile IDs into an integer array.
+     *
+     * @param text raw text line from the TMX data block
+     * @return array of integer tile IDs
      */
-    public Piece choisirPieceParmiCalques(PlateauSpatial plateau) {
-        if (plateau == null) {
-            throw new IllegalArgumentException("Le plateau ne peut pas être nul.");
-        }
-        if (this.formesChargees.isEmpty()) {
-            throw new IllegalStateException("Aucun calque de pièce disponible.");
-        }
-
-        int indexCalque = this.random.nextInt(this.formesChargees.size());
-        int[][] formeCalque = this.formesChargees.get(indexCalque);
-
-        int colDepart = 0;
-        int ligneDepart = Math.max(0, (plateau.getNbLignes() - formeCalque.length) / 2);
-
-        return new Piece(formeCalque, colDepart, ligneDepart);
-    }
-
-    public int getNombrePieces() {
-        return this.formesChargees.size();
-    }
-
-    private void ajouterSiValide(List<int[]> lignes) {
-        int[][] rognee = rognerBorduresVides(lignes);
-        if (rognee != null) {
-            this.formesChargees.add(rognee);
-        }
-    }
-
-    private int[] parserLigne(String texte) {
-        String nettoye = texte.endsWith(",") ? texte.substring(0, texte.length() - 1) : texte;
-        String[] elements = nettoye.contains(",") ? nettoye.split(",") : nettoye.trim().split("\\s+");
-        int[] valeurs = new int[elements.length];
+    private int[] parseLine(String text) {
+        String cleaned = text.endsWith(",") ? text.substring(0, text.length() - 1) : text;
+        String[] elements = cleaned.contains(",") ? cleaned.split(",") : cleaned.trim().split("\\s+");
+        int[] values = new int[elements.length];
         for (int i = 0; i < elements.length; i++) {
-            valeurs[i] = Integer.parseInt(elements[i].trim());
+            values[i] = Integer.parseInt(elements[i].trim());
         }
-        return valeurs;
+        return values;
     }
-
-    private int[][] rognerBorduresVides(List<int[]> lignes) {
-        if (lignes.isEmpty()) {
+    
+    /**
+     * Removes empty rows and columns around a piece so only its actual blocks remain
+     * 
+     * @param rows raw 2D layer rows (e.g. 5x5 grid with empty margins)
+     * @return cropped 2D matrix, or null if the layer is completely empty
+     */
+    private int[][] trimEmptyBorders(List<int[]> rows) {
+        if (rows.isEmpty()) {
             return null;
         }
-        int nbLignes = lignes.size();
-        int nbCols = lignes.get(0).length;
-        int minR = nbLignes, maxR = -1, minC = nbCols, maxC = -1;
+        int rowCount = rows.size();
+        int colCount = rows.get(0).length;
+        int minR = rowCount, maxR = -1, minC = colCount, maxC = -1;
 
-        for (int r = 0; r < nbLignes; r++) {
-            int[] row = lignes.get(r);
+        for (int r = 0; r < rowCount; r++) {
+            int[] row = rows.get(r);
             for (int c = 0; c < row.length; c++) {
                 if (row[c] != 0) {
                     if (r < minR) minR = r;
@@ -137,14 +142,14 @@ public class PieceFactory {
             return null;
         }
 
-        int h = maxR - minR + 1;
-        int l = maxC - minC + 1;
-        int[][] resultat = new int[h][l];
-        for (int r = 0; r < h; r++) {
-            for (int c = 0; c < l; c++) {
-                resultat[r][c] = lignes.get(minR + r)[minC + c];
+        int height = maxR - minR + 1;
+        int width = maxC - minC + 1;
+        int[][] result = new int[height][width];
+        for (int r = 0; r < height; r++) {
+            for (int c = 0; c < width; c++) {
+                result[r][c] = rows.get(minR + r)[minC + c];
             }
         }
-        return resultat;
+        return result;
     }
 }
