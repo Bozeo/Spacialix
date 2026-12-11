@@ -2,50 +2,33 @@ package com.spacialix.factory;
 
 import com.spacialix.model.ZoneInterface;
 
-/**
- * Fabrique abstraite definissant le contrat de chargement d'une carte ou d'une piece
- * ainsi que des zones d'interface associees.
- */
 public abstract class AbstractMapFactory {
 
-    /** Chemin vers le fichier source de la carte ou de la piece. */
-    protected String cheminFichier;
+    protected String filePath;
+    protected int[][] matrix;
 
-    /** Grille 2D contenant les identifiants de tuiles lus. */
-    protected int[][] matrice;
+    public AbstractMapFactory(String filePath) {
+        this.filePath = filePath;
+    }
 
-    /**
-     * Initialise la fabrique avec le chemin du fichier source.
-     *
-     * @param cheminFichier chemin relatif ou absolu vers le fichier a charger
-     */
-    public AbstractMapFactory(String cheminFichier) {
-        this.cheminFichier = cheminFichier;
+    public String getFilePath() {
+        return this.filePath;
     }
 
     /**
-     * Retourne le chemin du fichier source associe a cette fabrique.
+     * Builds and returns the 2D integer grid corresponding to the read tiles.
      *
-     * @return chemin du fichier
-     */
-    public String getCheminFichier() {
-        return this.cheminFichier;
-    }
-
-    /**
-     * Construit et retourne la grille 2D d'entiers correspondant aux tuiles lues.
-     *
-     * @return un tableau 2D d'entiers correspondant aux tuiles de Tiled
-     * @throws TiledMapException si le fichier source est invalide ou illisible
+     * @return a 2D integer array corresponding to Tiled tiles
+     * @throws TiledMapException if the source file is invalid or unreadable
      */
     public abstract int[][] build() throws TiledMapException;
 
     /**
-     * Extrait une zone rectangulaire nommee (plateau, suivante, score) depuis la carte.
+     * Extracts a named rectangular zone (plateau, suivante, score) from the map.
      *
-     * @param nomZone nom de la zone definie dans l'editeur
-     * @return la ZoneInterface correspondante
-     * @throws TiledMapException si la zone est introuvable ou le fichier illisible
+     * @param zoneName name of the zone defined in the editor
+     * @return the corresponding ZoneInterface
+     * @throws TiledMapException if the zone is not found or the file is unreadable
      */
-    public abstract ZoneInterface lireZone(String nomZone) throws TiledMapException;
+    public abstract ZoneInterface readZone(String zoneName) throws TiledMapException;
 }
