@@ -1,28 +1,17 @@
 package com.spacialix.model;
 
-/**
- * Represente une zone rectangulaire definie dans Tiled (plateau, suivante, score).
- */
 public class ZoneInterface {
 
     private final float x;
     private final float y;
-    private final float largeur;
-    private final float hauteur;
+    private final float width;
+    private final float height;
 
-    /**
-     * Construit une zone rectangulaire aux coordonnees LibGDX (origine en bas a gauche).
-     *
-     * @param x       abscisse en pixels
-     * @param y       ordonnee en pixels (repere LibGDX)
-     * @param largeur largeur en pixels
-     * @param hauteur hauteur en pixels
-     */
-    public ZoneInterface(float x, float y, float largeur, float hauteur) {
-        this.x = x;
-        this.y = y;
-        this.largeur = largeur;
-        this.hauteur = hauteur;
+    public ZoneInterface(float x, float y, float width, float height) {
+        this.x = x; // horizontal position in pixels
+        this.y = y; // vertical position in pixels
+        this.width = width;
+        this.height = height;
     }
 
     public float getX() {
@@ -33,11 +22,11 @@ public class ZoneInterface {
         return this.y;
     }
 
-    public float getLargeur() {
-        return this.largeur;
+    public float getWidth() {
+        return this.width;
     }
 
-    public float getHauteur() {
-        return this.hauteur;
+    public float getHeight() {
+        return this.height;
     }
 }
