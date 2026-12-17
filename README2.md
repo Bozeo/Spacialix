@@ -10,7 +10,7 @@ L'architecture repose sur une approche pilotée par les données : le plateau, l
 - Marius LINQUÉ—LECOEUR (22408630)
 
 ## Dépôt GitHub
-Lien vers le dépôt : `[AJOUTER_LE_LIEN_GITHUB_ICI]`
+Lien vers le dépôt : `https://github.com/Bozeo/Spacialix`
 
 ## Prérequis
 - Java (JDK 17+ ou la version configurée dans le projet)
