@@ -32,9 +32,9 @@ Lien vers le dépôt : `https://github.com/Bozeo/Spacialix`
 2. Exécutez la classe `Lwjgl3Launcher` (méthode `main`) située dans le module **`lwjgl3`**.
 
 ## Commandes du jeu
-- **Déplacements :** `[Flèches directionnelles / ZQSD]`
-- **Rotation :** `[Touche]`
-- **Chute rapide :** `[Touche]`
+- **Déplacements :** `ZS / Flèche haut et bas]`
+- **Rotation :** `Espace`
+- **Chute rapide :** `D / Flèche droite`
 
 ## Structure du projet
 - `core/` : logique principale du moteur de jeu (code Java).
