@@ -23,18 +23,19 @@ Lien vers le dépôt : `https://github.com/Bozeo/Spacialix`
 - **Linux / Mac :** exécutez `./run.sh` (faites `chmod +x run.sh` si nécessaire).
 
 ### Option 2 : Via Gradle (en ligne de commande)
-À la racine du projet (`SpacialixLibGDX`), exécutez :
+À la racine du projet, exécutez :
 - **Windows :** `gradlew.bat lwjgl3:run`
 - **Linux / Mac :** `./gradlew lwjgl3:run`
 
 ### Option 3 : Via Eclipse
-1. Importez le dossier racine `SpacialixLibGDX` comme projet Gradle (*File > Import > Gradle > Existing Gradle Project*).
+1. Importez le dossier racine comme projet Gradle (*File > Import > Gradle > Existing Gradle Project*).
 2. Exécutez la classe `Lwjgl3Launcher` (méthode `main`) située dans le module **`lwjgl3`**.
 
 ## Commandes du jeu
-- **Déplacements :** `ZS / Flèche haut et bas]`
+- **Déplacements :** `Flèche haut / bas`
 - **Rotation :** `Espace`
-- **Chute rapide :** `D / Flèche droite`
+- **Chute rapide :** `Flèche droite`
+- **Recommencer la partie :** `R`
 
 ## Structure du projet
 - `core/` : logique principale du moteur de jeu (code Java).
