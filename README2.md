@@ -44,7 +44,8 @@ Lien vers le dépôt : `https://github.com/Bozeo/Spacialix`
 
 ## Enrichir le jeu avec Tiled
 Toute la configuration du jeu se trouve dans le dossier `assets/` :
-- **`map_spacialix.tmx`** : modification du plateau de jeu et des zones d'interface.
-- **`pieces.tmx`** et **`blocs.tsx`** : ajout ou modification des formes et couleurs des pièces.
+- **`map_spacialix.tmx`** : modifiez la taille du rectangle `plateau` (en multiples de `32 px`) pour adapter le nombre de lignes/colonnes (actuellement `18×18`), ou déplacez/redimensionnez les zones `plateau`, `suivante` et `score` — le rendu et les textes s'ajustent automatiquement.
+- **`pieces.tmx`** : ajoutez, modifiez ou supprimez des calques (`<layer>`) non vides pour mettre à jour le catalogue de pièces piochées aléatoirement.
+- **`blocs.tsx` et `blocs.png`** : changez les textures des tuiles `1`, `2`, `3`, ou ajoutez de nouvelles couleurs (`4`, `5`, etc.) en mettant à jour les dimensions et `tilecount` / `columns` du tileset.
 
 Les modifications effectuées sur Tiled sont chargées dynamiquement au lancement du jeu, sans avoir à modifier ni recompiler le code Java.
